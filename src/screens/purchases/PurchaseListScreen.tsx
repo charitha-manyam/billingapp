@@ -11,7 +11,6 @@ export default function PurchaseListScreen({ navigation }: AppScreenProps<'Purch
   const theme = useTheme();
   const { state } = useApp();
   const [search, setSearch] = useState('');
-
   const filtered = useMemo(() => {
     if (!search.trim()) return state.purchases;
     const q = search.toLowerCase();
