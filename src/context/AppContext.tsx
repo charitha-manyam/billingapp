@@ -6,7 +6,16 @@ import React, {
   useMemo,
   useEffect,
 } from 'react';
-import type { Company, Customer, Quotation, Invoice, Purchase, CreditNote, DebitNote } from '../types';
+import type {
+  Company,
+  Customer,
+  Quotation,
+  Invoice,
+  Purchase,
+  CreditNote,
+  DebitNote,
+  EBill,
+} from '../types';
 import { saveData, loadData, clearAll, KEYS } from '../services/storage';
 
 interface AppState {
@@ -20,6 +29,7 @@ interface AppState {
   purchases: Purchase[];
   creditNotes: CreditNote[];
   debitNotes: DebitNote[];
+  eBills: EBill[];
   isLoading: boolean;
 }
 
@@ -46,6 +56,9 @@ type Action =
   | { type: 'SET_DEBIT_NOTES'; payload: DebitNote[] }
   | { type: 'ADD_DEBIT_NOTE'; payload: DebitNote }
   | { type: 'UPDATE_DEBIT_NOTE'; payload: DebitNote }
+  | { type: 'SET_EBILLS'; payload: EBill[] }
+  | { type: 'ADD_EBILL'; payload: EBill }
+  | { type: 'UPDATE_EBILL'; payload: EBill }
   | { type: 'SET_LOADING'; payload: boolean }
   | { type: 'TOGGLE_DARK_MODE' }
   | { type: 'LOGOUT' }
@@ -62,6 +75,7 @@ const initialState: AppState = {
   purchases: [],
   creditNotes: [],
   debitNotes: [],
+  eBills: [],
   isLoading: true,
 };
 
@@ -140,6 +154,15 @@ function appReducer(state: AppState, action: Action): AppState {
           dn.id === action.payload.id ? action.payload : dn
         ),
       };
+    case 'SET_EBILLS':
+      return { ...state, eBills: action.payload };
+    case 'ADD_EBILL':
+      return { ...state, eBills: [action.payload, ...state.eBills] };
+    case 'UPDATE_EBILL':
+      return {
+        ...state,
+        eBills: state.eBills.map((b) => (b.id === action.payload.id ? action.payload : b)),
+      };
     case 'SET_LOADING':
       return { ...state, isLoading: action.payload };
     case 'TOGGLE_DARK_MODE':
@@ -176,6 +199,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         purchases,
         creditNotes,
         debitNotes,
+        eBills,
         isDarkMode,
       ] = await Promise.all([
         loadData<AppState['user']>(KEYS.USER),
@@ -186,6 +210,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         loadData<Purchase[]>(KEYS.PURCHASES),
         loadData<CreditNote[]>(KEYS.CREDIT_NOTES),
         loadData<DebitNote[]>(KEYS.DEBIT_NOTES),
+        loadData<EBill[]>(KEYS.E_BILLS),
         loadData<boolean>(KEYS.THEME),
       ]);
 
@@ -200,6 +225,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           ...(purchases && { purchases }),
           ...(creditNotes && { creditNotes }),
           ...(debitNotes && { debitNotes }),
+          ...(eBills && { eBills }),
           ...(isDarkMode !== null && { isDarkMode: isDarkMode ?? false }),
         },
       });
@@ -226,6 +252,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     saveData(KEYS.DEBIT_NOTES, state.debitNotes);
   }, [state.debitNotes]);
+  useEffect(() => {
+    saveData(KEYS.E_BILLS, state.eBills);
+  }, [state.eBills]);
   useEffect(() => {
     if (state.company) saveData(KEYS.COMPANY, state.company);
   }, [state.company]);

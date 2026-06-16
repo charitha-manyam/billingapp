@@ -78,7 +78,25 @@ export interface Purchase {
   date: string;
   lineItems: LineItem[];
   notes: string;
-  status: 'draft' | 'completed';
+  status: 'draft' | 'completed' | 'paid';
+  paymentMethod?: 'cash' | 'bank_transfer' | 'upi' | 'cheque' | 'other';
+  paymentDate?: string;
+  createdAt: string;
+}
+
+export interface EBill {
+  id: string;
+  vendorName: string;
+  vendorGst?: string;
+  billNumber: string;
+  billDate: string;
+  dueDate?: string;
+  amount: number;
+  category: string;
+  notes?: string;
+  status: 'pending' | 'paid' | 'overdue';
+  paymentMethod?: 'cash' | 'bank_transfer' | 'upi' | 'cheque' | 'other';
+  paymentDate?: string;
   createdAt: string;
 }
 
@@ -141,4 +159,7 @@ export type RootStackParamList = {
   DebitNoteDetail: { debitNoteId: string };
   Reports: undefined;
   Profile: undefined;
+  EBillList: undefined;
+  AddEBill: undefined;
+  EBillDetail: { eBillId: string };
 };

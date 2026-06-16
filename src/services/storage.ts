@@ -11,6 +11,7 @@ const KEYS = {
   PURCHASES: '@billing_purchases',
   CREDIT_NOTES: '@billing_credit_notes',
   DEBIT_NOTES: '@billing_debit_notes',
+  E_BILLS: '@billing_ebills',
   THEME: '@billing_theme',
   USER: '@billing_user',
 };

@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from 'react-native-paper';
+import type { RootStackParamList } from '../types';
 
 import DashboardScreen from '../screens/dashboard/DashboardScreen';
 import SalesHubScreen from '../screens/sales/SalesHubScreen';
@@ -25,12 +26,15 @@ import CreateDebitNoteScreen from '../screens/debitNotes/CreateDebitNoteScreen';
 import DebitNoteDetailScreen from '../screens/debitNotes/DebitNoteDetailScreen';
 import ReportsScreen from '../screens/reports/ReportsScreen';
 import ProfileScreen from '../screens/auth/ProfileScreen';
+import EBillListScreen from '../screens/ebills/EBillListScreen';
+import AddEBillScreen from '../screens/ebills/AddEBillScreen';
+import EBillDetailScreen from '../screens/ebills/EBillDetailScreen';
 
 const Tab = createBottomTabNavigator();
-const HomeStack = createNativeStackNavigator();
-const SalesStack = createNativeStackNavigator();
-const CustomerStack = createNativeStackNavigator();
-const MoreStack = createNativeStackNavigator();
+const HomeStack = createNativeStackNavigator<RootStackParamList>();
+const SalesStack = createNativeStackNavigator<RootStackParamList>();
+const CustomerStack = createNativeStackNavigator<RootStackParamList>();
+const MoreStack = createNativeStackNavigator<RootStackParamList>();
 
 const screenOptions = {
   headerStyle: { backgroundColor: '#FFFFFF' },
@@ -199,6 +203,21 @@ function MoreStackScreen() {
         name="DebitNoteDetail"
         component={DebitNoteDetailScreen}
         options={{ title: 'Debit Note' }}
+      />
+      <MoreStack.Screen
+        name="EBillList"
+        component={EBillListScreen}
+        options={{ title: 'E-Bills' }}
+      />
+      <MoreStack.Screen
+        name="AddEBill"
+        component={AddEBillScreen}
+        options={{ title: 'Add E-Bill' }}
+      />
+      <MoreStack.Screen
+        name="EBillDetail"
+        component={EBillDetailScreen}
+        options={{ title: 'E-Bill Details' }}
       />
       <MoreStack.Screen name="Reports" component={ReportsScreen} options={{ title: 'Reports' }} />
       <MoreStack.Screen name="Profile" component={ProfileScreen} options={{ title: 'Profile' }} />

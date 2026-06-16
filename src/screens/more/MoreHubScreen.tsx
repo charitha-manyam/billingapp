@@ -13,23 +13,42 @@ const MENU_SECTIONS = [
       {
         label: 'Purchases',
         icon: 'cart-outline' as const,
-        screen: 'PurchaseList',
+        screen: 'PurchaseList' as const,
         color: '#8B5CF6',
         bg: '#F5F3FF',
       },
       {
         label: 'Credit Notes',
         icon: 'remove-circle-outline' as const,
-        screen: 'CreditNoteList',
+        screen: 'CreditNoteList' as const,
         color: '#F59E0B',
         bg: '#FFFBEB',
       },
       {
         label: 'Debit Notes',
         icon: 'add-circle-outline' as const,
-        screen: 'DebitNoteList',
+        screen: 'DebitNoteList' as const,
         color: '#EF4444',
         bg: '#FEF2F2',
+      },
+    ],
+  },
+  {
+    title: 'Bills',
+    items: [
+      {
+        label: 'Pay Bills',
+        icon: 'checkmark-circle-outline' as const,
+        screen: 'PurchaseList' as const,
+        color: '#10B981',
+        bg: '#ECFDF5',
+      },
+      {
+        label: 'E-Bills',
+        icon: 'receipt-outline' as const,
+        screen: 'EBillList' as const,
+        color: '#0891B2',
+        bg: '#ECFEFF',
       },
     ],
   },
@@ -39,7 +58,7 @@ const MENU_SECTIONS = [
       {
         label: 'Reports',
         icon: 'stats-chart-outline' as const,
-        screen: 'Reports',
+        screen: 'Reports' as const,
         color: '#0891B2',
         bg: '#ECFEFF',
       },
@@ -51,7 +70,7 @@ const MENU_SECTIONS = [
       {
         label: 'Profile & Company',
         icon: 'person-circle-outline' as const,
-        screen: 'Profile',
+        screen: 'Profile' as const,
         color: '#0D9488',
         bg: '#F0FDFA',
       },
@@ -177,7 +196,7 @@ export default function MoreHubScreen({ navigation }: AppScreenProps<'MoreHub'>)
                 <TouchableOpacity
                   key={item.screen}
                   style={[styles.menuRow, idx < section.items.length - 1 && styles.menuRowBorder]}
-                  onPress={() => navigation.navigate(item.screen)}
+                  onPress={() => navigation.navigate(item.screen as never)}
                   activeOpacity={0.7}
                 >
                   <IconBox
